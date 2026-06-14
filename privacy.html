@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — RentyBed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0A0C14;
+      --surface: #0F1220;
+      --card:    #141929;
+      --border:  rgba(205,169,110,0.15);
+      --gold:    #CDA96E;
+      --goldL:   #DDBE8A;
+      --goldD:   #7A6240;
+      --ivory:   #F2EBE0;
+      --dim:     #8A7A6A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ivory);
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── Animated background orbs ── */
+    .orbs {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, rgba(205,169,110,0.07) 0%, transparent 70%);
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .orb:nth-child(1) { width: 600px; height: 600px; top: -150px; left: -100px; animation-delay: 0s; }
+    .orb:nth-child(2) { width: 400px; height: 400px; top: 40%; right: -80px; animation-delay: -6s; }
+    .orb:nth-child(3) { width: 500px; height: 500px; bottom: -100px; left: 30%; animation-delay: -12s; }
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, 20px) scale(1.05); }
+    }
+
+    /* ── Layout ── */
+    .wrapper {
+      position: relative; z-index: 1;
+      max-width: 760px; margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── Header ── */
+    header {
+      padding: 60px 0 48px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 56px;
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 32px;
+    }
+    .brand-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+    .brand-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px; font-weight: 800;
+      letter-spacing: 4px;
+      color: var(--gold);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 6vw, 52px);
+      font-weight: 300;
+      color: var(--ivory);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      font-size: 13px; color: var(--dim);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .subtitle::before {
+      content: '';
+      display: inline-block;
+      width: 32px; height: 1px;
+      background: var(--goldD);
+    }
+
+    /* ── Diamond ornament ── */
+    .diamond {
+      display: inline-block;
+      width: 6px; height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      opacity: 0.7;
+    }
+    .ornament {
+      display: flex; align-items: center; gap: 8px;
+      margin: 48px 0 40px;
+    }
+    .ornament-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, var(--goldD), transparent);
+    }
+
+    /* ── Section ── */
+    section {
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 20px;
+    }
+    .section-number {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(205,169,110,0.4);
+      background: rgba(205,169,110,0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px; font-weight: 600;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 600;
+      color: var(--ivory);
+      letter-spacing: 0.3px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+    }
+
+    p { color: rgba(242,235,224,0.8); margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0;
+    }
+    ul li {
+      display: flex; align-items: flex-start; gap: 12px;
+      color: rgba(242,235,224,0.75);
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    ul li::before {
+      content: '';
+      display: inline-block;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    strong { color: var(--ivory); font-weight: 600; }
+
+    /* ── Highlight box ── */
+    .highlight {
+      background: rgba(205,169,110,0.06);
+      border: 1px solid rgba(205,169,110,0.2);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: rgba(205,169,110,0.9);
+    }
+
+    /* ── Contact card ── */
+    .contact-card {
+      background: var(--card);
+      border: 1px solid rgba(205,169,110,0.25);
+      border-radius: 20px;
+      padding: 36px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(205,169,110,0.06);
+    }
+    .contact-card .icon {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: rgba(205,169,110,0.1);
+      border: 1px solid rgba(205,169,110,0.3);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 22px;
+    }
+    .contact-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 400;
+      color: var(--ivory);
+      margin-bottom: 8px;
+    }
+    .contact-card p {
+      font-size: 13px; color: var(--dim);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .contact-card a {
+      display: inline-block;
+      padding: 12px 28px;
+      background: rgba(205,169,110,0.1);
+      border: 1px solid rgba(205,169,110,0.35);
+      border-radius: 40px;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+    }
+    .contact-card a:hover {
+      background: rgba(205,169,110,0.18);
+      border-color: var(--gold);
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 72px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    footer .brand-name { font-size: 9px; letter-spacing: 3px; }
+    footer p { font-size: 11px; color: var(--dim); margin: 0; }
+
+    @media (max-width: 600px) {
+      .card { padding: 20px; }
+      .contact-card { padding: 24px; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="orbs">
+  <div class="orb"></div>
+  <div class="orb"></div>
+  <div class="orb"></div>
+</div>
+
+<div class="wrapper">
+
+  <header>
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <span class="brand-name">RENTYBED</span>
+    </div>
+    <h1>Privacy Policy</h1>
+    <div class="subtitle">Last updated: June 2026</div>
+  </header>
+
+  <div class="highlight">
+    RentyBed is a property management tool designed for independent hoteliers and short-term rental hosts. We take your privacy seriously and collect only what is necessary to provide the service.
+  </div>
+
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <div class="diamond"></div>
+    <div class="ornament-line"></div>
+  </div>
+
+  <!-- 1 -->
+  <section>
+    <div class="section-label">
+      <div class="section-number">1</div>
+      <h2>Information We Collect</h2>
+    </div>
+    <div class="card">
+      <p>When you create a RentyBed account and use the application, we collect the following information:</p>
+      <ul>
+        <li><strong>Account data</strong> — your email address and password (stored securely via Firebase Authentication)</li>
+        <li><strong>Property data</strong> — hotel name, contact phone, WiFi credentials, map and review links you enter in Property Setup</li>
+        <li><strong>Reservation data</strong> — guest names, phone numbers, email addresses, check-in/out dates, pricing and notes you add when creating bookings</li>
+        <li><strong>iCal data</strong> — calendar links you connect from platforms such as Airbnb and Booking.com</li>
+        <li><strong>Usage data</strong> — basic analytics to improve the app, such as feature usage patterns (no personal data is attached)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <div class="section-label">
+      <div class="section-number">2</div>
+      <h2>How We Use Your Data</h2>
+    </div>
+    <div class="card">
+      <p>We use the data you provide solely to operate and improve RentyBed:</p>
+      <ul>
+        <li>To authenticate your account and keep your data secure</li>
+        <li>To display your reservations, rooms and property information within the app</li>
+        <li>To generate automated check-in and check-out messages sent via WhatsApp or email on your behalf</li>
+        <li>To sync external bookings from iCal feeds (Airbnb, Booking.com, etc.)</li>
+        <li>To provide customer support when you contact us</li>
+      </ul>
+      <div class="highlight">
+        We do not sell, rent or share your personal data or your guests' data with any third party for advertising or commercial purposes.
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <div class="section-label">
+      <div class="section-number">3</div>
+      <h2>Data Storage & Security</h2>
+    </div>
+    <div class="card">
+      <p>All data is stored in <strong>Google Firebase (Firestore)</strong>, a secure cloud database infrastructure operated by Google LLC. Firebase applies industry-standard encryption in transit (TLS) and at rest.</p>
+      <p>Access to your data is protected by Firebase Security Rules — your reservations, rooms and hotel settings are only accessible by your own authenticated account. No other user can view or modify your data.</p>
+      <p>RentyBed employees do not have routine access to your reservation or guest data.</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <div class="section-label">
+      <div class="section-number">4</div>
+      <h2>Guest Data Responsibility</h2>
+    </div>
+    <div class="card">
+      <p>When you enter guest information (names, phone numbers, email addresses) into RentyBed, you are acting as the data controller for that information under applicable data protection law (including GDPR where relevant).</p>
+      <p>You are responsible for:</p>
+      <ul>
+        <li>Having a lawful basis to collect and store your guests' personal data</li>
+        <li>Informing your guests that their contact details may be used to send check-in or check-out communications</li>
+        <li>Complying with local data protection regulations applicable to your property</li>
+      </ul>
+      <p>RentyBed acts as a data processor on your behalf for this guest data.</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <div class="section-label">
+      <div class="section-number">5</div>
+      <h2>Third-Party Services</h2>
+    </div>
+    <div class="card">
+      <p>RentyBed uses the following third-party services to operate:</p>
+      <ul>
+        <li><strong>Google Firebase</strong> — authentication, database, cloud functions (Google LLC, USA)</li>
+        <li><strong>Open-Meteo</strong> — weather data displayed on the timeline (no personal data shared)</li>
+        <li><strong>iCal providers</strong> — Airbnb, Booking.com and similar platforms, via the iCal links you provide</li>
+      </ul>
+      <p>Each of these services has its own privacy policy. We do not control how they handle data beyond what is necessary for our integration.</p>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section>
+    <div class="section-label">
+      <div class="section-number">6</div>
+      <h2>Your Rights</h2>
+    </div>
+    <div class="card">
+      <p>You have the following rights regarding your personal data:</p>
+      <ul>
+        <li><strong>Access</strong> — you can view all your data directly within the RentyBed app at any time</li>
+        <li><strong>Correction</strong> — you can edit any information you have entered</li>
+        <li><strong>Deletion</strong> — you can delete your account and all associated data from the Account screen inside the app. Deletion is permanent and immediate</li>
+        <li><strong>Portability</strong> — contact us at info@rentybed.com to request an export of your data</li>
+      </ul>
+      <div class="highlight">
+        Deleting your account permanently removes all your hotels, rooms, reservations and account information from our systems. This action cannot be undone.
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section>
+    <div class="section-label">
+      <div class="section-number">7</div>
+      <h2>Data Retention</h2>
+    </div>
+    <div class="card">
+      <p>We retain your data for as long as your account is active. If you delete your account, all personal data is removed within 24 hours.</p>
+      <p>Anonymised, aggregated usage statistics (with no personal identifiers) may be retained indefinitely to improve the service.</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section>
+    <div class="section-label">
+      <div class="section-number">8</div>
+      <h2>Changes to This Policy</h2>
+    </div>
+    <div class="card">
+      <p>We may update this Privacy Policy from time to time. When we do, we will update the "Last updated" date at the top of this page.</p>
+      <p>For significant changes, we will notify you via the email address associated with your account. Continued use of RentyBed after changes are posted constitutes your acceptance of the updated policy.</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <div class="diamond"></div>
+    <div class="ornament-line"></div>
+  </div>
+
+  <div class="contact-card">
+    <div class="icon">✉</div>
+    <h3>Questions about your privacy?</h3>
+    <p>We are happy to answer any questions about how we handle your data.</p>
+    <a href="mailto:info@rentybed.com?subject=Privacy%20Inquiry">info@rentybed.com</a>
+  </div>
+
+  <footer>
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <span class="brand-name">RENTYBED</span>
+    </div>
+    <p>© 2026 RentyBed. All rights reserved.</p>
+  </footer>
+
+</div>
+</body>
+</html>
